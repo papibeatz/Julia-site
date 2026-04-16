@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JULIA — Beauty. Wellness. Real Life.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --black: #1e0d17;
+      --dark: #2d1825;
+      --gold: #d4849a;
+      --gold-light: #e0a0b5;
+      --blush: #f0d0da;
+      --cream: #fdf5f7;
+      --ivory: #fef9fa;
+      --rose: #c4768a;
+      --warm-gray: #8a7880;
+      --text-dark: #2c2028;
+      --text-light: #fdf5f7;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 300;
+      color: var(--text-dark);
+      background-color: var(--ivory);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      line-height: 1.2;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+      transition: color 0.3s ease;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* ===================== NAV ===================== */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 1.5rem 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: background 0.4s ease, padding 0.4s ease;
+    }
+
+    nav.scrolled {
+      background: rgba(10, 10, 10, 0.95);
+      padding: 1rem 3rem;
+      backdrop-filter: blur(10px);
+    }
+
+    nav.menu-open,
+    nav.menu-open.scrolled {
+      background: transparent;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
+
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 400;
+      color: var(--cream);
+      letter-spacing: 0.15em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--cream);
+      font-size: 0.75rem;
+      font-weight: 400;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      opacity: 0.85;
+      transition: opacity 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      opacity: 1;
+      color: var(--gold);
+    }
+
+    .nav-toggle {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 5px;
+      width: 32px;
+      height: 32px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+
+    .nav-toggle span {
+      display: block;
+      width: 24px;
+      height: 1.5px;
+      background: var(--cream);
+      transition: transform 0.3s ease, opacity 0.3s ease;
+      transform-origin: center;
+    }
+
+    .nav-toggle.active span:nth-child(1) {
+      transform: translateY(6.5px) rotate(45deg);
+    }
+
+    .nav-toggle.active span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .nav-toggle.active span:nth-child(3) {
+      transform: translateY(-6.5px) rotate(-45deg);
+    }
+
+    /* ===================== HERO ===================== */
+    .hero {
+      position: relative;
+      height: 100vh;
+      min-height: 700px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: var(--black);
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 40%, rgba(201, 169, 110, 0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 2rem;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 2rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(3.5rem, 10vw, 8rem);
+      color: var(--cream);
+      letter-spacing: 0.08em;
+      margin-bottom: 1.5rem;
+      font-weight: 300;
+    }
+
+    .hero-tagline {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+      font-style: italic;
+      font-weight: 300;
+      color: var(--blush);
+      margin-bottom: 3rem;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .hero-cta {
+      display: inline-block;
+      padding: 1rem 3rem;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      transition: all 0.4s ease;
+    }
+
+    .hero-cta:hover {
+      background: var(--gold);
+      color: var(--black);
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 3rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--warm-gray);
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    .hero-scroll .line {
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+      animation: scrollLine 2s ease-in-out infinite;
+    }
+
+    @keyframes scrollLine {
+      0%, 100% { opacity: 0.3; transform: scaleY(0.5); }
+      50% { opacity: 1; transform: scaleY(1); }
+    }
+
+    /* ===================== SECTION SHARED ===================== */
+    section {
+      padding: 7rem 0;
+    }
+
+    .section-eyebrow {
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      margin-bottom: 2rem;
+      color: var(--text-dark);
+    }
+
+    .divider {
+      width: 60px;
+      height: 1px;
+      background: var(--gold);
+      margin: 2rem 0;
+    }
+
+    /* ===================== ABOUT ===================== */
+    .about {
+      background: var(--ivory);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .about-image-wrapper {
+      position: relative;
+      aspect-ratio: 3/4;
+      background: var(--cream);
+      overflow: hidden;
+    }
+
+    .about-image-wrapper::after {
+      content: '';
+      position: absolute;
+      inset: 1.5rem;
+      border: 1px solid var(--gold);
+      opacity: 0.3;
+      pointer-events: none;
+    }
+
+    .about-placeholder {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, var(--dark) 0%, #2c2420 50%, var(--dark) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      font-style: italic;
+      opacity: 0.6;
+    }
+
+    .about-text p {
+      margin-bottom: 1.5rem;
+      font-size: 0.95rem;
+      color: var(--warm-gray);
+    }
+
+.about-values {
+      display: flex;
+      gap: 2rem;
+      margin-top: 2.5rem;
+    }
+
+    .about-value {
+      text-align: center;
+    }
+
+    .about-value span {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      color: var(--gold);
+      margin-bottom: 0.3rem;
+    }
+
+    .about-value p {
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--warm-gray);
+      margin: 0;
+    }
+
+    /* ===================== SERVICES ===================== */
+    .services {
+      background: var(--dark);
+      color: var(--text-light);
+    }
+
+    .services .section-title {
+      color: var(--cream);
+    }
+
+    .services-intro {
+      max-width: 600px;
+      font-size: 0.95rem;
+      color: var(--warm-gray);
+      margin-bottom: 4rem;
+      line-height: 1.8;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+
+    .service-card {
+      background: rgba(255, 255, 255, 0.03);
+      padding: 3rem 2.5rem;
+      transition: all 0.5s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      opacity: 0;
+      transition: opacity 0.5s ease;
+    }
+
+    .service-card:hover::before {
+      opacity: 1;
+    }
+
+    .service-card:hover {
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .service-number {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.5rem;
+      color: var(--gold);
+      opacity: 0.3;
+      margin-bottom: 1.5rem;
+      font-weight: 300;
+    }
+
+    .service-card h3 {
+      font-size: 1.4rem;
+      color: var(--cream);
+      margin-bottom: 1rem;
+      font-weight: 400;
+    }
+
+    .service-card p {
+      font-size: 0.85rem;
+      color: var(--warm-gray);
+      line-height: 1.8;
+    }
+
+    /* ===================== JOURNEY ===================== */
+    .journey {
+      background: var(--cream);
+    }
+
+    .journey-content {
+      text-align: center;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .journey-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      font-style: italic;
+      font-weight: 300;
+      color: var(--text-dark);
+      margin: 3rem 0;
+      line-height: 1.6;
+      position: relative;
+    }
+
+    .journey-quote::before {
+      content: '\201C';
+      font-size: 6rem;
+      color: var(--gold);
+      opacity: 0.3;
+      position: absolute;
+      top: -2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: 'Cormorant Garamond', serif;
+      line-height: 1;
+    }
+
+    .journey-stats {
+      display: flex;
+      justify-content: center;
+      gap: 5rem;
+      margin-top: 4rem;
+      padding-top: 3rem;
+      border-top: 1px solid rgba(201, 169, 110, 0.2);
+    }
+
+    .journey-stat {
+      text-align: center;
+    }
+
+    .journey-stat .number {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3rem;
+      color: var(--gold);
+      font-weight: 300;
+    }
+
+    .journey-stat .label {
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--warm-gray);
+      margin-top: 0.3rem;
+    }
+
+    /* ===================== BOOKING ===================== */
+    .booking {
+      background: var(--ivory);
+      text-align: center;
+    }
+
+    .booking .section-title {
+      margin-bottom: 1rem;
+    }
+
+    .booking-subtitle {
+      font-size: 0.95rem;
+      color: var(--warm-gray);
+      margin-bottom: 3rem;
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .cal-wrapper {
+      width: 100%;
+      max-width: 900px;
+      margin: 0 auto;
+      background: white;
+      border: 1px solid rgba(201, 169, 110, 0.15);
+    }
+
+    #my-cal-inline-15-minute-consultation-call-with-julia {
+      width: 100%;
+      min-height: 720px;
+    }
+
+    #my-cal-inline-15-minute-consultation-call-with-julia iframe {
+      width: 100% !important;
+      min-height: 720px;
+      border: 0;
+      display: block;
+    }
+
+    @media (max-width: 640px) {
+      #my-cal-inline-15-minute-consultation-call-with-julia,
+      #my-cal-inline-15-minute-consultation-call-with-julia iframe {
+        min-height: 640px;
+      }
+    }
+
+    /* ===================== FOOTER ===================== */
+    footer {
+      background: var(--black);
+      color: var(--cream);
+      padding: 5rem 0 3rem;
+    }
+
+    .footer-content {
+      text-align: center;
+    }
+
+    .footer-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.5rem;
+      letter-spacing: 0.1em;
+      margin-bottom: 1.5rem;
+      font-weight: 300;
+    }
+
+    .footer-tagline {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1rem;
+      color: var(--warm-gray);
+      margin-bottom: 2.5rem;
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin-bottom: 3rem;
+    }
+
+    .social-links a {
+      width: 44px;
+      height: 44px;
+      border: 1px solid rgba(201, 169, 110, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+    }
+
+    .social-links a:hover {
+      border-color: var(--gold);
+      background: rgba(201, 169, 110, 0.1);
+    }
+
+    .social-links svg {
+      width: 18px;
+      height: 18px;
+      fill: var(--gold);
+    }
+
+    .footer-nav {
+      display: flex;
+      justify-content: center;
+      gap: 3rem;
+      margin-bottom: 3rem;
+      list-style: none;
+    }
+
+    .footer-nav a {
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--warm-gray);
+      transition: color 0.3s ease;
+    }
+
+    .footer-nav a:hover {
+      color: var(--gold);
+    }
+
+    .footer-bottom {
+      padding-top: 2rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      font-size: 0.7rem;
+      color: rgba(255, 255, 255, 0.25);
+      letter-spacing: 0.1em;
+    }
+
+    /* ===================== RESPONSIVE ===================== */
+    @media (max-width: 1024px) {
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      nav,
+      nav.scrolled {
+        padding: 1.2rem 1.5rem;
+      }
+
+      .nav-links {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(10, 10, 10, 0.98);
+        backdrop-filter: blur(10px);
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2.5rem;
+        z-index: 99;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.35s ease, visibility 0.35s ease;
+      }
+
+      .nav-links.active {
+        opacity: 1;
+        visibility: visible;
+      }
+
+      .nav-links a {
+        font-size: 1rem;
+      }
+
+      .nav-toggle {
+        display: flex;
+        z-index: 101;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+      }
+
+      .about-image-wrapper {
+        max-height: 500px;
+      }
+
+      .about-values {
+        justify-content: center;
+      }
+
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .service-card {
+        padding: 2.5rem 2rem;
+      }
+
+      .journey-stats {
+        gap: 2.5rem;
+        flex-wrap: wrap;
+      }
+
+      .footer-nav {
+        flex-wrap: wrap;
+        gap: 1.5rem;
+      }
+
+      section {
+        padding: 5rem 0;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero h1 {
+        letter-spacing: 0.04em;
+      }
+
+      .about-values {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .journey-stats {
+        flex-direction: column;
+        gap: 2rem;
+      }
+
+      .social-links {
+        gap: 1rem;
+      }
+    }
+
+    /* ===================== ANIMATIONS ===================== */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav id="navbar">
+    <a href="#" class="nav-logo">JULIA</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about" onclick="closeNav()">About</a></li>
+      <li><a href="#services" onclick="closeNav()">What I Share</a></li>
+      <li><a href="#journey" onclick="closeNav()">My Journey</a></li>
+      <li><a href="#book-call" onclick="closeNav()">Connect</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero" id="hero">
+    <div class="hero-content">
+      <p class="hero-eyebrow">Beauty &middot; Wellness &middot; Real Life</p>
+      <h1>JULIA</h1>
+      <p class="hero-tagline">Sharing my facelift journey so you don't have to do it alone</p>
+      <a href="#book-call" class="hero-cta">Let's Connect</a>
+    </div>
+    <div class="hero-scroll">
+      <span>Scroll</span>
+      <div class="line"></div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="about" id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-image-wrapper">
+          <img src="images/julia-about.jpg" alt="Julia" style="width:100%; height:100%; object-fit:cover; object-position: center top;">
+        </div>
+        <div class="about-text fade-in">
+          <p class="section-eyebrow">My Story</p>
+          <h2 class="section-title">Hey, I'm Julia</h2>
+          <div class="divider"></div>
+          <p>At 34, I boarded a 16-hour flight from Chicago to Istanbul alone, on a mission to transform. Not because something was wrong with me, but because I wanted to feel like the best version of myself. That decision changed everything.</p>
+          <p>I'm a digital creator documenting my facelift journey with radical honesty. From my mid-face lift and temporal lift in Turkey to spa days in Mexico, nanopore facials, and everything in between, I share it all so that you never have to navigate this alone.</p>
+          <p>Beyond beauty, I talk about the real stuff: setting boundaries, choosing yourself, and finding the courage to be unapologetically honest about who you are and what you want.</p>
+          <div class="about-values">
+            <div class="about-value">
+              <span>23K+</span>
+              <p>Community</p>
+            </div>
+            <div class="about-value">
+              <span>497</span>
+              <p>Posts</p>
+            </div>
+            <div class="about-value">
+              <span>1+</span>
+              <p>Year Post-Op</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services / What I Share -->
+  <section class="services" id="services">
+    <div class="container">
+      <p class="section-eyebrow">What I Share</p>
+      <h2 class="section-title">Content That Keeps It Real</h2>
+      <p class="services-intro">From before-and-afters to spa reviews and personal reflections, everything I create is rooted in honesty, transparency, and empowering you to make informed decisions about your own journey.</p>
+      <div class="services-grid">
+        <div class="service-card fade-in">
+          <div class="service-number">01</div>
+          <h3>Facelift Journey</h3>
+          <p>Documenting every step of my mid-face lift and temporal lift in Istanbul. Real recovery, real results, real talk about what to expect.</p>
+        </div>
+        <div class="service-card fade-in">
+          <div class="service-number">02</div>
+          <h3>Beauty & Skincare</h3>
+          <p>From nanopore facials and NCTF treatments to lymphatic drainage and deep cleansing facials. Honest reviews of the treatments I try.</p>
+        </div>
+        <div class="service-card fade-in">
+          <div class="service-number">03</div>
+          <h3>Wellness & Self-Care</h3>
+          <p>Spa days, medspa experiences, and wellness rituals. Because taking care of yourself isn't a luxury, it's a necessity.</p>
+        </div>
+        <div class="service-card fade-in">
+          <div class="service-number">04</div>
+          <h3>Personal Growth</h3>
+          <p>Setting boundaries, breaking free from people-pleasing, and learning that choosing yourself isn't selfish. The inner work matters too.</p>
+        </div>
+        <div class="service-card fade-in">
+          <div class="service-number">05</div>
+          <h3>Travel & Lifestyle</h3>
+          <p>Exploring haciendas in Guanajuato, spa retreats in Durango, and hidden gems across Mexico. Life is meant to be beautiful.</p>
+        </div>
+        <div class="service-card fade-in">
+          <div class="service-number">06</div>
+          <h3>Podcast Features</h3>
+          <p>Featured on All Things Plastics (S2 Ep 21) sharing my full story. Listen on Apple Podcasts and Spotify for the unfiltered version.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Journey / Quote -->
+  <section class="journey" id="journey">
+    <div class="container">
+      <div class="journey-content fade-in">
+        <p class="section-eyebrow">My Philosophy</p>
+        <h2 class="section-title">The Journey</h2>
+        <div class="journey-quote">
+          Choosing yourself isn't selfish. It's necessary. I can't keep breaking my own boundaries just to make other people comfortable.
+        </div>
+        <p style="font-size: 0.85rem; color: var(--warm-gray); max-width: 550px; margin: 0 auto;">
+          I believe in radical transparency about cosmetic procedures, in the power of vulnerability, and in building a community where women feel safe to explore what makes them feel confident and whole.
+        </p>
+        <div class="journey-stats">
+          <div class="journey-stat">
+            <div class="number">34</div>
+            <div class="label">Age at Surgery</div>
+          </div>
+          <div class="journey-stat">
+            <div class="number">16hr</div>
+            <div class="label">Flight to Istanbul</div>
+          </div>
+          <div class="journey-stat">
+            <div class="number">11mo+</div>
+            <div class="label">Post-Op & Thriving</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Booking -->
+  <section class="booking" id="book-call">
+    <div class="container">
+      <p class="section-eyebrow fade-in">Let's Talk</p>
+      <h2 class="section-title fade-in">Book a 1:1 Call with Julia</h2>
+      <p class="booking-subtitle fade-in">Choose a time that works for you and complete your booking below.</p>
+      <div class="cal-wrapper fade-in">
+        <!-- Cal inline embed code begins -->
+        <div style="width:100%;height:auto" id="my-cal-inline-15-minute-consultation-call-with-julia"></div>
+        <script type="text/javascript">
+          (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if(typeof namespace === "string"){cal.ns[namespace] = cal.ns[namespace] || api;p(cal.ns[namespace], ar);p(cal, ["initNamespace", namespace]);} else p(cal, ar); return;} p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
+          Cal("init", "15-minute-consultation-call-with-julia", {origin:"https://app.cal.com"});
+
+          Cal.ns["15-minute-consultation-call-with-julia"]("inline", {
+            elementOrSelector:"#my-cal-inline-15-minute-consultation-call-with-julia",
+            config: {"layout":"column_view","useSlotsViewOnSmallScreen":"true"},
+            calLink: "julia-galindo-gcf5gc/15-minute-consultation-call-with-julia",
+          });
+
+          Cal.ns["15-minute-consultation-call-with-julia"]("ui", {"cssVarsPerTheme":{"light":{"cal-brand":"#e8c4b8"},"dark":{"cal-brand":"#b5838d"}},"hideEventTypeDetails":false,"layout":"column_view"});
+        </script>
+        <!-- Cal inline embed code ends -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-logo">JULIA</div>
+        <p class="footer-tagline">Beauty. Wellness. Real Life.</p>
+        <div class="social-links">
+          <!-- Instagram -->
+          <a href="https://www.instagram.com/julia__julia__julia/" target="_blank" rel="noopener" aria-label="Follow Julia on Instagram">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
+            </svg>
+          </a>
+          <!-- Spotify (Podcast) -->
+          <a href="#" target="_blank" rel="noopener" aria-label="Listen on Spotify">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/>
+            </svg>
+          </a>
+          <!-- Apple Podcasts -->
+          <a href="#" target="_blank" rel="noopener" aria-label="Listen on Apple Podcasts">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M5.34 0A5.328 5.328 0 000 5.34v13.32A5.328 5.328 0 005.34 24h13.32A5.328 5.328 0 0024 18.66V5.34A5.328 5.328 0 0018.66 0H5.34zm6.525 2.568c2.336 0 4.448.902 6.056 2.587 1.224 1.272 1.912 2.619 2.264 4.392.12.604-.334 1.165-.948 1.165h-.015c-.478 0-.882-.334-.948-.804-.27-1.372-.794-2.416-1.693-3.347-1.351-1.398-3.063-2.139-4.945-2.139-1.882 0-3.594.741-4.946 2.139-.9.931-1.424 1.975-1.694 3.347-.066.47-.47.804-.948.804h-.015c-.614 0-1.068-.561-.948-1.165.352-1.773 1.04-3.12 2.264-4.392 1.608-1.685 3.72-2.587 6.056-2.587h-.54zm-.004 3.27c3.6 0 6.397 2.934 6.397 5.834 0 .67-.097 1.307-.266 1.893-.218.75-1.146.906-1.566.262-.144-.223-.19-.497-.125-.756.108-.435.163-.89.163-1.399 0-2.348-2.142-3.98-4.603-3.98-2.46 0-4.603 1.632-4.603 3.98 0 .509.055.964.163 1.399.065.259.019.533-.125.756-.42.644-1.348.488-1.566-.262A5.943 5.943 0 015.463 11.672c0-2.9 2.796-5.834 6.397-5.834zm.006 3.438a2.724 2.724 0 00-2.723 2.724 2.724 2.724 0 001.662 2.508c.1.04.146.148.113.252l-1.538 4.82c-.222.693.301 1.4 1.028 1.4h2.916c.727 0 1.25-.707 1.028-1.4l-1.538-4.82a.204.204 0 01.113-.252 2.724 2.724 0 001.662-2.508 2.724 2.724 0 00-2.723-2.724z"/>
+            </svg>
+          </a>
+          <!-- TikTok -->
+          <a href="#" target="_blank" rel="noopener" aria-label="Follow Julia on TikTok">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/>
+            </svg>
+          </a>
+        </div>
+        <ul class="footer-nav">
+          <li><a href="#about">About</a></li>
+          <li><a href="#services">What I Share</a></li>
+          <li><a href="#journey">My Journey</a></li>
+          <li><a href="#book-call">Connect</a></li>
+        </ul>
+        <p class="footer-bottom">&copy; 2026 Julia. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Navbar scroll effect
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 50);
+    });
+
+    // Mobile nav toggle
+    const navToggle = document.getElementById('navToggle');
+    const navLinks = document.getElementById('navLinks');
+
+    navToggle.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('active');
+      navToggle.classList.toggle('active', isOpen);
+      navbar.classList.toggle('menu-open', isOpen);
+      navToggle.setAttribute('aria-expanded', isOpen);
+      document.body.style.overflow = isOpen ? 'hidden' : '';
+    });
+
+    function closeNav() {
+      navLinks.classList.remove('active');
+      navToggle.classList.remove('active');
+      navbar.classList.remove('menu-open');
+      navToggle.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    }
+
+    // Scroll animations
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
